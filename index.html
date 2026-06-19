@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Portfólio — Isabelly Ramos dos Santos - 3A - Desenvolvimento de sistemas</title>
+  
+  <style>
+    /* =========================================
+       VARIÁVEIS E CONFIGURAÇÕES GERAIS
+       ========================================= */
+    :root {
+      --bg: #0f1724;
+      --card: #0b1220;
+      --muted: #9aa4b2;
+      --rosa: #ff6b9e;
+      --azul: #4db8ff;
+      --verde: #00d28f;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --radius: 16px;
+      --max-width: 1100px;
+      --gap: 1.5rem;
+      --text: #e6eef8;
+      --transition-bezier: cubic-bezier(0.4, 0, 0.2, 1); /* Curva mais suave/profissional */
+    }
+
+    :root.light {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --rosa: #e11d48;
+      --azul: #0284c7;
+      --verde: #059669;
+      --glass: rgba(0, 0, 0, 0.04);
+      --glass-border: rgba(0, 0, 0, 0.08);
+      --text: #0b1220;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; scroll-behavior: smooth; }
+    
+    /* Scrollbar Customizada */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--azul); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--rosa); }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(-45deg, #071025, #111827, #1e1b4b, #0f172a);
+      background-size: 400% 400%;
+      animation: gradientMove 20s ease infinite; /* Deixado mais lento para não distrair */
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body.light {
+      background: linear-gradient(-45deg, #f8fafc, #e0f2fe, #f3e8ff, #fce7f3);
+      background-size: 400% 400%;
+      animation: gradientMove 20s ease infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Animações de Entrada (Otimizadas para Hardware) */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .fade-in { animation: fadeInUp 0.6s var(--transition-bezier) forwards; opacity: 0; }
+    .delay-1 { animation-delay: 0.15s; }
+    .delay-2 { animation-delay: 0.3s; }
+    .delay-3 { animation-delay: 0.45s; }
+
+    /* Nova classe de Reveal controlada por JavaScript (Scroll) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s var(--transition-bezier), transform 0.8s var(--transition-bezier);
+      will-change: transform, opacity;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* =========================================
+       SISTEMA DE TELAS (Fade Transition)
+       ========================================= */
+    .screen {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.4s ease-in-out;
+    }
+    .screen.active-screen {
+      display: block;
+      opacity: 1;
+    }
+
+    /* =========================================
+       TELA INSTITUCIONAL (ESCOLA)
+       ========================================= */
+    .inst-navbar {
+      background: rgba(0, 43, 82, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.4rem 5%;
+      position: sticky; top: 0; z-index: 50;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: padding 0.3s var(--transition-bezier), background 0.3s var(--transition-bezier), box-shadow 0.3s var(--transition-bezier);
+    }
+    /* Classe adicionada via JS ao rolar a página */
+    .inst-navbar.scrolled {
+      padding: 0.8rem 5%;
+      background: rgba(0, 31, 61, 0.96);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+    
+    .inst-logo { 
+      color: white; font-size: 1.4rem; font-weight: 800; text-decoration: none; 
+      display: flex; align-items: center; gap: 10px;
+    }
+    .inst-nav-links { display: flex; gap: 2rem; list-style: none; }
+    .inst-nav-links a { 
+      color: white; text-decoration: none; cursor: pointer; font-weight: 500;
+      transition: color 0.3s; position: relative;
+    }
+    .inst-nav-links a::after {
+      content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+      background: var(--azul); transition: width 0.3s var(--transition-bezier);
+    }
+    .inst-nav-links a:hover::after { width: 100%; }
+
+    .inst-hero {
+      background: linear-gradient(135deg, rgba(0, 43, 82, 0.9) 0%, rgba(0, 120, 180, 0.8) 100%), url('https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=2000&auto=format&fit=crop') center/cover;
+      padding: 10rem 5% 12rem 5%;
+      color: white;
+      text-align: center;
+      position: relative;
+    }
+    .inst-hero::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.3); z-index: 0;
+    }
+    .inst-hero-content { max-width: 800px; margin: 0 auto; position: relative; z-index: 1; }
+    .inst-hero-content h2 { font-size: 1.1rem; letter-spacing: 2px; color: var(--azul); margin-bottom: 1rem; text-transform: uppercase; font-weight: 700; }
+    .inst-hero-content h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); line-height: 1.1; margin-bottom: 1.5rem; font-weight: 800; }
+    .inst-hero-content p { font-size: 1.2rem; opacity: 0.9; margin-bottom: 2.5rem; max-width: 650px; margin-left: auto; margin-right: auto; }
+    
+    .inst-btn {
+      background: linear-gradient(90deg, #009ce5, #0056b3); color: white; padding: 16px 40px; border-radius: 50px;
+      text-decoration: none; font-weight: 700; border: none; cursor: pointer; display: inline-block;
+      box-shadow: 0 10px 25px rgba(0, 156, 229, 0.3);
+      transition: transform 0.3s var(--transition-bezier), box-shadow 0.3s var(--transition-bezier), filter 0.3s;
+    }
+    .inst-btn:hover { 
+      transform: translateY(-3px); 
+      box-shadow: 0 15px 30px rgba(0, 156, 229, 0.5);
+      filter: brightness(1.1);
+    }
+
+    .inst-search { 
+      background: var(--card); padding: 3rem 5%; margin-top: -4rem; position: relative; z-index: 10; 
+      border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.3); max-width: 1000px; margin-left: auto; margin-right: auto;
+      border: 1px solid var(--glass-border);
+      transition: transform 0.3s var(--transition-bezier);
+    }
+    .inst-search:hover { transform: translateY(-2px); }
+    .inst-search h3 { margin-bottom: 1.5rem; text-align: center; font-size: 1.5rem; font-weight: 700; }
+    .inst-search-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+    .inst-search-grid select { padding: 14px; border-radius: 10px; border: 1px solid var(--glass-border); outline: none; background: var(--bg); color: var(--text); font-family: inherit; font-size: 1rem; cursor: pointer; transition: border 0.3s, box-shadow 0.3s; }
+    .inst-search-grid select:focus { border-color: var(--azul); box-shadow: 0 0 0 3px rgba(77, 184, 255, 0.2); }
+
+    /* ESTILO PARA O RESUMO DO CURSO QUE APARECE AO SELECIONAR */
+    .curso-resumo {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: var(--glass);
+      border: 1px solid rgba(77, 184, 255, 0.3);
+      border-radius: 12px;
+      text-align: left;
+      display: none;
+      animation: scaleIn 0.4s var(--transition-bezier);
+    }
+    body.light .curso-resumo {
+      background: rgba(2, 132, 199, 0.05);
+    }
+    .curso-resumo.ativo { display: block; }
+    .curso-resumo h4 { color: var(--azul); font-size: 1.2rem; margin-bottom: 0.5rem; font-weight: 700; }
+    .curso-resumo p { color: var(--text); font-size: 1rem; margin: 0; opacity: 0.9; }
+
+    .inst-section { padding: 7rem 5%; text-align: center; max-width: 1200px; margin: 0 auto; }
+    .inst-section h2 { font-size: 2.6rem; margin-bottom: 1.5rem; color: var(--azul); font-weight: 800; }
+    .inst-section p { font-size: 1.15rem; color: var(--muted); margin-bottom: 1rem; }
+
+    .map-container {
+      max-width: 900px;
+      margin: 3rem auto 0;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--glass-border);
+    }
+    .map-container iframe { display: block; width: 100%; height: 420px; border: 0; }
+
+    /* =========================================
+       TELA PORTFÓLIO (ISABELLY)
+       ========================================= */
+    .container { max-width: var(--max-width); margin: 0 auto; padding: 1.5rem; }
+
+    .site-header {
+      background: rgba(15, 23, 36, 0.6);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      position: sticky; top: 0; z-index: 40;
+      border-bottom: 1px solid var(--glass-border);
+      transition: padding 0.3s, background 0.3s;
+    }
+    body.light .site-header { background: rgba(255, 255, 255, 0.7); }
+    
+    .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 1rem; }
+    
+    .brand-text h1 {
+      margin: 0; font-size: 1.5rem;
+      background: linear-gradient(90deg, var(--rosa), var(--azul), var(--verde));
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+      font-weight: 800; display: flex; align-items: center; gap: 10px;
+    }
+    .brand-text p { margin: 0; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+    
+    .btn-voltar {
+      background: var(--glass); border: 1px solid var(--glass-border); color: var(--text);
+      width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all 0.3s var(--transition-bezier);
+    }
+    .btn-voltar:hover { background: var(--rosa); color: white; transform: translateX(-4px); }
+
+    .intro { padding: 4rem 0 2rem; text-align: center; }
+    .intro h2 { font-size: 2.6rem; margin-bottom: 1rem; font-weight: 800; }
+    .intro .lead { color: var(--muted); max-width: 630px; margin: 0 auto; font-size: 1.15rem; }
+
+    /* Filtros com estilo moderno */
+    .filter-menu { display: flex; gap: 0.8rem; margin: 0 auto 3.5rem; flex-wrap: wrap; justify-content: center; }
+    .filter-btn {
+      background: var(--glass); color: var(--text); border: 1px solid var(--glass-border);
+      padding: 0.6rem 1.6rem; border-radius: 30px; cursor: pointer; font-weight: 600; font-size: 0.9rem;
+      transition: all 0.3s var(--transition-bezier); backdrop-filter: blur(4px);
+    }
+    body.light .filter-btn { background: rgba(0,0,0,0.05); }
+    
+    .filter-btn:hover { transform: translateY(-2px); border-color: var(--azul); }
+    .filter-btn.active {
+      background: linear-gradient(90deg, var(--rosa), var(--azul));
+      color: white; border-color: transparent;
+      box-shadow: 0 8px 25px rgba(77, 184, 255, 0.4);
+      transform: scale(1.04);
+    }
+
+    /* Grid de Cards Animado */
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: var(--gap); margin-bottom: 4rem; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--glass-border); border-radius: var(--radius);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.4s var(--transition-bezier), box-shadow 0.4s var(--transition-bezier), border-color 0.4s;
+      position: relative;
+      will-change: transform, box-shadow;
+    }
+    .card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
+      background: linear-gradient(90deg, var(--rosa), var(--azul));
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .card.hidden { display: none; }
+    
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      border-color: rgba(77, 184, 255, 0.3);
+    }
+    .card:hover::before { opacity: 1; }
+    body.light .card:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.06); }
+
+    .card-body { padding: 2rem; display: flex; flex-direction: column; flex: 1; z-index: 2; }
+    .card-body h3 { margin: 0 0 0.8rem; font-size: 1.35rem; font-weight: 700; }
+    .card-body p { margin: 0; color: var(--muted); font-size: 0.98rem; flex: 1; line-height: 1.5; opacity: 0.9; }
+    .card-actions { display: flex; gap: 0.8rem; margin-top: 1.8rem; align-items: center; }
+
+    /* Botões Modernos */
+    .btn {
+      background: linear-gradient(90deg, var(--rosa), var(--azul)); color: white; border: 0;
+      padding: 0.65rem 1.4rem; border-radius: 8px; font-weight: 600; cursor: pointer; text-decoration: none;
+      transition: transform 0.3s var(--transition-bezier), box-shadow 0.3s, filter 0.3s; text-align: center; display: inline-block; font-size: 0.9rem;
+    }
+    .btn:hover { filter: brightness(1.1); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(77, 184, 255, 0.3); }
+    
+    .btn.icon { background: var(--glass); border: 1px solid var(--glass-border); padding: 0.5rem; font-size: 1.2rem; width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .btn.icon:hover { background: var(--azul); color: white; transform: rotate(15deg) scale(1.1); }
+
+    /* Modal Aprimorado */
+    .modal {
+      display: none; position: fixed; z-index: 1000; inset: 0;
+      background-color: rgba(11, 18, 32, 0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      align-items: center; justify-content: center; opacity: 0; transition: opacity 0.3s ease;
+    }
+    .modal.active { display: flex; opacity: 1; }
+    
+    .modal-content {
+      max-width: 90vw; max-height: 85vh; border-radius: 20px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.5); transform: scale(0.92); transition: transform 0.4s var(--transition-bezier);
+      border: 1px solid var(--glass-border); background-color: white; padding: 20px;
+    }
+    .modal.active .modal-content { transform: scale(1); }
+    .modal-close { position: absolute; top: 25px; right: 35px; color: white; font-size: 2.5rem; font-weight: 300; cursor: pointer; transition: all 0.3s; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255,255,255,0.1); }
+    .modal-close:hover { background: var(--rosa); transform: rotate(90deg); }
+
+    /* Footer */
+    .site-footer { border-top: 1px solid var(--glass-border); padding: 2.5rem 0; color: var(--muted); text-align: center; font-size: 0.95rem; }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+      .inst-navbar { flex-direction: column; gap: 1rem; padding: 1.5rem; }
+      .inst-navbar.scrolled { padding: 1rem 5%; }
+      .inst-nav-links { gap: 1rem; flex-wrap: wrap; justify-content: center; }
+      .brand-text h1 { font-size: 1.2rem; }
+      .intro h2 { font-size: 2rem; }
+      .inst-search { margin-top: 2rem; padding: 2rem 1rem; }
+      .map-container iframe { height: 300px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="tela-institucional" class="screen active-screen">
+    <header class="inst-navbar">
+      <a href="#" class="inst-logo">Colégio Estadual Unidade Polo</a>
+      
+      <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px;">
+        <span style="color: white; font-size: 1.2rem; font-weight: 800;">Isabelly Ramos dos Santos - 3A</span>
+        <a href="https://www.linkedin.com/in/isabelly-ramos-dos-santos-a99b3840b" target="_blank" style="color: var(--azul); text-decoration: none; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; transition: color 0.3s;" onmouseover="this.style.color='var(--rosa)'" onmouseout="this.style.color='var(--azul)'">
+          🔗 Meu LinkedIn
+        </a>
+      </div>
+
+      <ul class="inst-nav-links">
+        <li><a onclick="abrirPortfolio()">Meu Portfólio</a></li>
+        <li><a href="#cursos">Cursos</a></li>
+        <li><a href="#contatos">Contatos</a></li>
+      </ul>
+    </header>
+
+    <section class="inst-hero">
+      <div class="inst-hero-content">
+        <h2 class="fade-in">Ensino Técnico e Médio</h2>
+        <h1 class="fade-in delay-1">Construindo o futuro da tecnologia.</h1>
+        <p class="fade-in delay-2">Eleve seu conhecimento com qualidade acadêmica desenvolvida para preparar você para as demandas do mercado global.</p>
+        <button onclick="abrirPortfolio()" class="inst-btn fade-in delay-3">CONHEÇA MEU PORTFÓLIO</button>
+      </div>
+    </section>
+
+    <section class="inst-search reveal">
+      <h3>Encontre o curso ideal para você</h3>
+      <div class="inst-search-grid">
+        <select id="selectCurso">
+          <option value="">Selecione um Curso...</option>
+          <option value="ia">Técnico em IA</option>
+          <option value="ds">Desenvolvimento de Sistemas</option>
+        </select>
+        <select><option>Turno</option><option>Manhã</option></select>
+        <select><option>Série</option><option>1° Ano</option><option>2° Ano</option><option>3° Ano</option></select>
+      </div>
+      
+      <div id="resumoCursoContainer" class="curso-resumo"></div>
+    </section>
+
+    <section id="cursos" class="inst-section reveal">
+      <h2>Nossos Cursos de Tecnologia</h2>
+      <p style="margin-bottom: 1.5rem;"><strong>Desenvolvimento de Sistemas:</strong> Domine Front-End, Back-End e Banco de Dados com projetos reais.</p>
+      <p><strong>Técnico em IA:</strong> Aprenda os fundamentos e práticas de Inteligência Artificial e Machine Learning.</p>
+    </section>
+
+    <section id="contatos" class="inst-section reveal" style="background: var(--card); border-top: 1px solid var(--glass-border);">
+      <h2>Fale Conosco</h2>
+      <p>✉️ secretaria@escola.com | 📞 (43) 932522741</p>
+      <p>📍 RUA PAVÃO, 831, CENTRO, Arapongas-PR, 86700-215</p>
+      
+      <div class="map-container">
+        <iframe 
+          src="https://maps.google.com/maps?q=Rua%20Pav%C3%A3o,%20831,%20Arapongas&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </section>
+  </div>
+
+  <div id="tela-portfolio" class="screen">
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-text">
+          <h1>
+            <button onclick="voltarInstitucional()" class="btn-voltar" title="Voltar para Escola">←</button>
+            Isabelly Ramos dos Santos - 3A
+          </h1>
+          <p>Desenvolvimento de Sistemas — Portfólio</p>
+        </div>
+        <button id="themeToggle" class="btn icon" title="Alternar Tema">🌙</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="intro fade-in">
+        <h2>Meus Projetos e Códigos</h2>
+        <p class="lead">Uma coleção das minhas atividades de Back-End, Análise e Programação Mobile. Aqui registro minha evolução como desenvolvedora.</p>
+      </section>
+
+      <div class="filter-menu fade-in delay-1">
+        <button class="filter-btn active" data-filter="gamma">Gamma</button>
+        <button class="filter-btn" data-filter="js">JavaScript</button>
+        <button class="filter-btn" data-filter="html">HTML</button> 
+        <button class="filter-btn" data-filter="json">JSON</button>
+        <button class="filter-btn" data-filter="expo">Expo</button>
+        <button class="filter-btn" data-filter="notebooklm">Notebook LM</button>
+        <button class="filter-btn" data-filter="python">Python</button>
+      </div>
+
+      <section class="portfolio-grid" id="portfolio">
+        
+        <article class="card" data-category="gamma">
+          <div class="card-body">
+            <h3>Agenda Escolar</h3>
+            <p>Apresentação de projeto no Gamma App.</p>
+            <div class="card-actions"><a class="btn" href="https://gamma.app/docs/Agenda-Escolar-f6ecilkz0mc8qen" target="_blank">Ver Projeto</a></div>
+          </div>
+        </article>
+        <article class="card" data-category="gamma">
+          <div class="card-body">
+            <h3>Startup</h3>
+            <p>Startups: Inovação e Empreendedorismo.</p>
+            <div class="card-actions"><a class="btn" href="https://gamma.app/docs/Startups-Inovacao-e-Empreendedorismo-13dpo8nr0fk2jnc" target="_blank">Ver Projeto</a></div>
+          </div>
+        </article>
+        <article class="card" data-category="gamma">
+          <div class="card-body">
+            <h3>Propriedades Intelectuais</h3>
+            <p>Conceitos e aplicações de propriedade intelectual.</p>
+            <div class="card-actions"><a class="btn" href="https://gamma.app/docs/Propriedades-Intelectuais-4sd4vbbwa32nhz8" target="_blank">Ver Projeto</a></div>
+          </div>
+        </article>
+        <article class="card" data-category="gamma">
+          <div class="card-body">
+            <h3>Métricas nos Negócios</h3>
+            <p>Análise de métricas e melhorias contínuas.</p>
+            <div class="card-actions"><a class="btn" href="https://gamma.app/docs/Metricas-e-Melhorias-nos-Negocios-raa1zgfuanfvva6" target="_blank">Ver Projeto</a></div>
+          </div>
+        </article>
+        <article class="card" data-category="gamma">
+          <div class="card-body">
+            <h3>Plano de Negócios</h3>
+            <p>Estruturação do plano de negócios da Agenda Escolar.</p>
+            <div class="card-actions"><a class="btn" href="https://gamma.app/docs/Plano-de-Negocios-Agenda-Escolar-yw3n63txee76wg6" target="_blank">Ver Projeto</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-category="js">
+          <div class="card-body">
+            <h3>Usando For no JS</h3>
+            <p>Exercício de laços de repetição. Prof: Robinho.</p>
+            <div class="card-actions"><a class="btn" href="https://github.com/isabellyrss/UsandoFor/blob/main/usandofor.js" target="_blank">Ver Código</a></div>
+          </div>
+        </article>
+        <article class="card" data-category="js">
+          <div class="card-body">
+            <h3>Objeto Carro JS</h3>
+            <p>Manipulação de objetos no JavaScript.</p>
+            <div class="card-actions"><a class="btn" href="https://github.com/isabellyrss/todososexerciciosportfolio/blob/main/Carro.js" target="_blank">Ver Código</a></div>
+          </div>
+        </article>
+        <article class="card" data-category="js">
+          <div class="card-body">
+            <h3>Sistema de Notas</h3>
+            <p>Cálculo e lógica condicional para notas.</p>
+            <div class="card-actions"><a class="btn" href="https://github.com/isabellyrss/todososexerciciosportfolio/blob/main/notas.js" target="_blank">Ver Código</a></div>
+          </div>
+        </article>
+        <article class="card" data-category="js">
+          <div class="card-body">
+            <h3>Usando Break</h3>
+            <p>Controle de fluxo de repetição com Break.</p>
+            <div class="card-actions"><a class="btn" href="https://github.com/isabellyrss/UsandoBreakJs/blob/main/usandobreak.js" target="_blank">Ver Código</a></div>
+          </div>
+        </article>
+        <article class="card" data-category="js">
+          <div class="card-body">
+            <h3>Média Se</h3>
+            <p>Lógica matemática aplicada em JS.</p>
+            <div class="card-actions"><a class="btn" href="https://github.com/isabellyrss/MediaSeJs/blob/main/M%C3%A9dia_Se.js" target="_blank">Ver Código</a></div>
+          </div>
+        </article>
+        <article class="card" data-category="js">
+          <div class="card-body">
+            <h3>Selection Sort</h3>
+            <p>Algoritmo de ordenação (Selection Sort).</p>
+            <div class="card-actions"><a class="btn" href="https://github.com/isabellyrss/selectionSort.js/blob/main/selectionSort.js" target="_blank">Ver Código</a></div>
+          </div>
+        </article>
+        <article class="card" data-category="js">
+          <div class="card-body">
+            <h3>Insertion Sort</h3>
+            <p>Algoritmo de ordenação (Insertion Sort).</p>
+            <div class="card-actions"><a class="btn" href="https://github.com/isabellyrss/insertionSortJS/blob/main/insertionSort.js" target="_blank">Ver Código</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-category="html">
+          <div class="card-body">
+            <h3>Pacman HTML</h3>
+            <p>Desenho e estrutura baseada em HTML. Prof: Robson.</p>
+            <div class="card-actions"><a class="btn" href="https://isabellyrss.github.io/pacman.html/pacman.html" target="_blank">Ver Projeto</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-category="json">
+          <div class="card-body">
+            <h3>Cliente JSON</h3>
+            <p>Estruturação de dados no formato JSON.</p>
+            <div class="card-actions"><a class="btn" href="https://github.com/isabellyrss/cliente.json/blob/main/cliente.json" target="_blank">Ver Código</a></div>
+          </div>
+        </article>
+
+        <article class="card" data-category="expo">
+          <div class="card-body">
+            <h3>App Lista (Snack Expo)</h3>
+            <p>Desenvolvimento mobile com React Native.</p>
+            <div class="card-actions">
+              <button class="btn btn-visualizar" data-img="QRCODE.png">QR Code</button>
+              <a class="btn" href="https://snack.expo.dev/@isabellyr/lista" target="_blank">Link</a>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-category="expo">
+          <div class="card-body">
+            <h3>App Imagens Trocadas</h3>
+            <p>Carrossel dinâmico em React Native.</p>
+            <div class="card-actions">
+              <button class="btn btn-visualizar" data-img="QRCODE2.png">QR Code</button>
+              <a class="btn" href="https://snack.expo.dev/@isabellyr/carrossel-de-imagens" target="_blank">Link</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="notebooklm">
+          <div class="card-body">
+            <h3>Projeto Notebook LM</h3>
+            <p>Experimentações utilizando IA do Google.</p>
+            <div class="card-actions"><a class="btn" href="https://notebooklm.google.com/notebook/386825d7-3ebf-4e5e-9538-323fa2be04e1" target="_blank">Acessar IA</a></div>
+          </div>
+        </article>
+        <article class="card" data-category="python">
+          <div class="card-body">
+            <h3>Import Python</h3>
+            <p>Estudos básicos de importação de módulos em Py.</p>
+            <div class="card-actions"><a class="btn" href="https://github.com/isabellyrss/todososexerciciosportfolio/blob/main/import.py" target="_blank">Ver Código</a></div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>© <strong>Isabelly Ramos dos Santos - Desenvolvimento de Sistemas - 2026</strong> — Todos os direitos reservados</p>
+      </div>
+    </footer>
+
+    <div id="imageModal" class="modal">
+      <span class="modal-close">×</span>
+      <img class="modal-content" id="expandedImg" alt="QR Code Ampliado">
+    </div>
+  </div>
+
+  <script>
+    // --- LÓGICA DE SCROLL (ESTILO UNI-CESUMAR) ---
+    // Faz a navbar encolher/mudar de cor profissionalmente ao rolar
+    window.addEventListener('scroll', () => {
+      const navbar = document.querySelector('.inst-navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Intersection Observer: Ativa elementos conforme o usuário rola a tela
+    const observerOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+    const scrollObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          observer.unobserve(entry.target); // Anima apenas uma vez ao entrar na tela
+        }
+      });
+    }, observerOptions);
+
+    // Seleciona as seções para aplicar o observer
+    document.querySelectorAll('.reveal').forEach(el => scrollObserver.observe(el));
+
+
+    // --- LÓGICA DE RESUMO DE CURSOS ---
+    const selectCurso = document.getElementById('selectCurso');
+    const containerResumo = document.getElementById('resumoCursoContainer');
+
+    const descricoesCursos = {
+      ia: `
+        <h4>Técnico em Inteligência Artificial</h4>
+        <p>Aprenda os fundamentos e as práticas mais modernas de IA. Neste curso, você desenvolverá habilidades em Machine Learning, análise de dados e algoritmos preditivos, preparando-se para o mercado de inovação tecnológica.</p>
+      `,
+      ds: `
+        <h4>Desenvolvimento de Sistemas</h4>
+        <p>Domine a criação de sites, softwares e aplicativos! Você aprenderá Front-End (HTML, CSS e Javascript), Back-End, modelagem de Banco de Dados e práticas atuais do mercado para se tornar um desenvolvedor completo.</p>
+      `
+    };
+
+    selectCurso.addEventListener('change', function() {
+      const valorSelecionado = this.value;
+
+      if (descricoesCursos[valorSelecionado]) {
+        containerResumo.innerHTML = descricoesCursos[valorSelecionado];
+        containerResumo.classList.add('ativo');
+      } else {
+        containerResumo.classList.remove('ativo');
+        containerResumo.innerHTML = '';
+      }
+    });
+
+
+    // --- LÓGICA DE TRANSIÇÃO SUAVE DE TELAS ---
+    const telaInstitucional = document.getElementById('tela-institucional');
+    const telaPortfolio = document.getElementById('tela-portfolio');
+
+    function switchScreen(hideScreen, showScreen) {
+      hideScreen.style.opacity = '0';
+      setTimeout(() => {
+        hideScreen.classList.remove('active-screen');
+        showScreen.classList.add('active-screen');
+        window.scrollTo({ top: 0 });
+        
+        setTimeout(() => {
+          showScreen.style.opacity = '1';
+        }, 50);
+      }, 400); 
+    }
+
+    function abrirPortfolio() { switchScreen(telaInstitucional, telaPortfolio); }
+    function voltarInstitucional() { switchScreen(telaPortfolio, telaInstitucional); }
+
+    // --- TEMA CLARO / ESCURO ---
+    const themeToggle = document.getElementById('themeToggle');
+    const root = document.documentElement;
+    const body = document.body;
+    const saved = localStorage.getItem('theme') || 'dark';
+    
+    if (saved === 'light') {
+      body.classList.add('light'); root.classList.add('light'); themeToggle.textContent = '☀️';
+    } else { themeToggle.textContent = '🌙'; }
+    
+    themeToggle.addEventListener('click', () => {
+      const isLight = body.classList.toggle('light');
+      root.classList.toggle('light');
+      themeToggle.textContent = isLight ? '☀️' : '🌙';
+      localStorage.setItem('theme', isLight ? 'light' : 'dark');
+    });
+
+    // --- FILTROS ANIMADOS DO PORTFÓLIO ---
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    const aplicarFiltro = (filterValue) => {
+      let delay = 0;
+      cards.forEach(card => {
+        const cardCategory = card.getAttribute('data-category');
+        if (cardCategory === filterValue) {
+          card.classList.remove('hidden');
+          card.style.animation = `scaleIn 0.4s ease forwards ${delay}s`;
+          delay += 0.04;
+        } else {
+          card.classList.add('hidden');
+          card.style.animation = 'none';
+        }
+      });
+    };
+
+    const filtroInicial = document.querySelector('.filter-btn.active').getAttribute('data-filter');
+    aplicarFiltro(filtroInicial);
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        aplicarFiltro(btn.getAttribute('data-filter'));
+      });
+    });
+
+    // --- MODAL DE IMAGENS (QR CODE) ---
+    const modal = document.getElementById("imageModal");
+    const modalImg = document.getElementById("expandedImg");
+    const closeModal = document.querySelector(".modal-close");
+    const btnVisualizar = document.querySelectorAll(".btn-visualizar");
+
+    btnVisualizar.forEach(btn => {
+      btn.addEventListener("click", function(e) {
+        e.preventDefault();
+        modalImg.src = this.getAttribute("data-img");
+        modal.classList.add("active");
+      });
+    });
+
+    closeModal.addEventListener("click", () => modal.classList.remove("active"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("active"); });
+  </script>
+</body>
+</html>
